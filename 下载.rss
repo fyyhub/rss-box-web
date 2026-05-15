@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="https://www.rssboard.org/media-rss" version="2.0">
+  <channel>
+    <title>影视软件安装包大全</title>
+    <link>https://t.me/s/tvboxjk</link>
+    <description>点播及直播软件分享，每天更新，商业推广请联系：https://t.me/yang12365678</description>
+    <pubDate>Tue, 05 May 2026 22:14:01 +0300</pubDate>
+    <lastBuildDate>Tue, 05 May 2026 22:14:01 +0300</lastBuildDate>
+    <image>
+      <url>https://tg.i-c-a.su/icon/tvboxjk/icon.jpg</url>
+      <title>favicon</title>
+      <link>https://t.me/s/tvboxjk</link>
+    </image>
+    <atom:link rel="self" type="application/rss+xml" href="https://tg.i-c-a.su/rss/tvboxjk"/>
+    <item>
+      <title>[Media]</title>
+      <description>&lt;a href="https://tg.i-c-a.su/media/tvboxjk/6843/%E4%B9%8C%E4%BA%91%E6%98%A0%E5%AE%A420260503-115624_5172725385711847481.apk" target="_blank" rel="nofollow"&gt;&lt;img src="https://tg.i-c-a.su/media/tvboxjk/6843/preview/thumb.jpeg" style="max-width:100%"/&gt;&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;</description>
+      <pubDate>Tue, 05 May 2026 22:14:01 +0300</pubDate>
+      <link>https://t.me/tvboxjk/6843</link>
+      <guid>https://t.me/tvboxjk/6843</guid>
+      <enclosure url="https://tg.i-c-a.su/media/tvboxjk/6843/%E4%B9%8C%E4%BA%91%E6%98%A0%E5%AE%A420260503-115624_5172725385711847481.apk" type="application/octet-stream" length="67521729"/>
+      <media:community>
+        <media:statistics views="6735" forwards="6" favorites="2"/>
+        <media:reactions>
+          <media:reaction emoji="❤" count="2"/>
+        </media:reactions>
+      </media:community>
+    </item>
+  </channel>
+</rss>
