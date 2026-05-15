@@ -7,6 +7,8 @@
  */
 
 const KV_KEY = "apps:list";
+const KV_DL_PREFIX = "app:dl:";
+const KV_DL_TTL = 60 * 60 * 24 * 7; // 7 天
 
 export default {
   async fetch(request, env, ctx) {
@@ -197,6 +199,11 @@ function stripTags(s) {
 }
 
 async function fetchDownload(id, env) {
+  // 先查 KV 缓存
+  const kvKey = KV_DL_PREFIX + id;
+  const cached = await env.RSS_KV.get(kvKey, { type: "json" });
+  if (cached && cached.url) return cached;
+
   const u = `${env.DETAIL_RSS}?id=${encodeURIComponent(id)}&limit=1`;
   const res = await fetch(u, {
     headers: { "User-Agent": "Mozilla/5.0 TVBoxRSSWorker/1.0" },
@@ -217,12 +224,20 @@ async function fetchDownload(id, env) {
     const m = desc.match(/href="([^"]+\.apk[^"]*)"/i);
     if (m) fileUrl = m[1];
   }
-  return {
+  const out = {
     url: fileUrl || null,
     type: type || "application/octet-stream",
     size: length ? Number(length) : 0,
     pageUrl: tag(block, "link"),
+    cachedAt: Date.now(),
   };
+  // 仅当解析到直链时才写入 KV，避免把空结果钉死 7 天
+  if (out.url) {
+    await env.RSS_KV.put(kvKey, JSON.stringify(out), {
+      expirationTtl: KV_DL_TTL,
+    });
+  }
+  return out;
 }
 
 /* -------------------- 媒体代理（绕过 Referer 限制） -------------------- */
